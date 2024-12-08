@@ -1,0 +1,31 @@
+#board {
+    border: solid;
+}
+
+.col-xs-1 {
+    height: 90px;
+    border-top: solid;
+    border-right: solid;
+}
+
+#top-bar-7 {
+    height: 65px;
+    border-right: solid;
+}
+#top-bar-5 {
+    height: 65px;
+}
+#second-top-bar-5 {
+    border-top: solid;
+}
+#new-game {
+    width: 455px;
+    height: 50px;
+    margin-top: 20px;
+}
+
+#make-move {
+    width: 455px;
+    height: 50px;
+    margin-top: 20px;
+}
