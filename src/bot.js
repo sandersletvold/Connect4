@@ -100,10 +100,41 @@ function stopOpponent() {
 
 // Category 3 - Random move
 function randomMove() {
-    preventBlunder();
+    // Random number from 1 to 100
+    let r = Math.floor(Math.random() * 100) + 1;
+
+    // Index
+    let i = -1;
+
+    if (r <= 50) {
+        i = 3; // 50%
+    } else if (r <= 65) {
+        i = 2; // 15%
+    } else if (r <= 80) {
+        i = 4; // 15%
+    } else if (r <= 88) {
+        i = 1; // 8%
+    } else if (r <= 96) {
+        i = 5; // 8%
+    } else if (r <= 98) {
+        i = 0; // 2%
+    } else {
+        i = 6; // 2%
+    }
+
+    // Finds available space in the chosen column
+    for (let j = 5; j >= 0; j--) {
+        if (BOARD[j][i] === 0 && preventBlunder(i)) {
+            drop(i);
+            return true;
+        }
+    }
+
+    // Runs again if there was no space in the chosen column
+    return randomMove();
 }
 
 // Safety check - Don't make the opponent win on next move
-function preventBlunder() {
-
+function preventBlunder(column) {
+    return true;
 }
