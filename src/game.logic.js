@@ -3,7 +3,6 @@ let CURRENT_PLAYER = 1;
 let CURRENT_OPPONENT = 2;
 let MOVE_COUNT = 0;
 let WINNER = false;
-let PLAY_WITH_BOT = false;
 let BOARD =
     [
         [0, 0, 0, 0, 0, 0, 0],
@@ -41,9 +40,13 @@ function drop(column) {
 
             // Checks if a player has won after the move
             if (checkForWin()) {
-                if (CURRENT_PLAYER === 1) $("#player-info").html("Red won!")
-                else $("#player-info").html("Yellow won!")
+                if (CURRENT_PLAYER === 1) $("#player-info").html("Red won!");
+                else $("#player-info").html("Yellow won!");
 
+                WINNER = true;
+                return;
+            } else if (MOVE_COUNT === 41) {
+                $("#player-info").html("Game ended in a draw");
                 WINNER = true;
                 return;
             }
@@ -94,6 +97,9 @@ async function resetGame() {
     }
     $("#player-info").html("Red's turn");
     WINNER = false;
+    CURRENT_PLAYER = 1;
+    CURRENT_OPPONENT = 2;
+    MOVE_COUNT = 0;
 }
 
 // Checks if a player has won
