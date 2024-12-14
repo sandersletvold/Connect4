@@ -27,22 +27,47 @@ function evaluatePosition() {
 function highestValueColumn() {
     let bestColumn = -1;
     let highestValue = -1;
-    
+
+    let secondBestColumn = -1;
+    let secondHighestValue = -1;
+
     for (let column = 0; column < 7; column++) {
         for (let row = 5; row >= 0; row--) {
             if (BOARD[row][column] === 0) {
-                if (PRIORITY_BOARD[row][column] > highestValue) {
-                    highestValue = PRIORITY_BOARD[row][column];
+                let currentValue = PRIORITY_BOARD[row][column];
+                if (currentValue > highestValue) {
+                    // Oppdater nest beste før vi oppdaterer beste
+                    secondHighestValue = highestValue;
+                    secondBestColumn = bestColumn;
+
+                    // Oppdater beste kolonne
+                    highestValue = currentValue;
                     bestColumn = column;
-                } else if (PRIORITY_BOARD[row][column] === highestValue) {
+                } else if (currentValue > secondHighestValue && currentValue < highestValue) {
+                    // Oppdater nest beste kolonne
+                    secondHighestValue = currentValue;
+                    secondBestColumn = column;
+                } else if (currentValue === highestValue) {
                     let r = Math.random();
                     if (r > 0.5) {
+                        // Overfør beste til nest beste før vi endrer
+                        secondHighestValue = highestValue;
+                        secondBestColumn = bestColumn;
+
+                        // Oppdater beste kolonne
                         bestColumn = column;
+                    }
+                } else if (currentValue === secondHighestValue) {
+                    let r = Math.random();
+                    if (r > 0.5) {
+                        secondBestColumn = column;
                     }
                 }
                 break;
             }
         }
     }
-    return bestColumn;
+
+    console.log("Best Column:", bestColumn, "Second Best Column:", secondBestColumn);
+    return bestColumn; // Returnerer beste, men vi har også lagret nest beste
 }

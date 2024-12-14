@@ -39,7 +39,7 @@ function drop(column) {
             else $(divId).css("background-color", "yellow");
 
             // Checks if a player has won after the move
-            if (checkForWin()) {
+            if (checkForWin(BOARD)) {
                 if (CURRENT_PLAYER === 1) $("#player-info").html("Red won!");
                 else $("#player-info").html("Yellow won!");
 
@@ -103,7 +103,7 @@ async function resetGame() {
 }
 
 // Checks if a player has won
-function checkForWin() {
+function checkForWin(BOARD) {
     function checkRow() {
         for (let i = 5; i >= 0; i--) {
             for (let j = 0; j < 4; j++) {
