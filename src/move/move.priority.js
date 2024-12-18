@@ -9,6 +9,5 @@ function makeMove() {
         drop(highestValueColumn());
         return;
     }
-
     drop(0);
 }

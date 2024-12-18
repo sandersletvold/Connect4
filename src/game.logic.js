@@ -39,7 +39,7 @@ function drop(column) {
             else $(divId).css("background-color", "yellow");
 
             // Checks if a player has won after the move
-            if (checkForWin(BOARD)) {
+            if (checkForWin(BOARD, CURRENT_PLAYER)) {
                 if (CURRENT_PLAYER === 1) $("#player-info").html("Red won!");
                 else $("#player-info").html("Yellow won!");
 
@@ -103,11 +103,11 @@ async function resetGame() {
 }
 
 // Checks if a player has won
-function checkForWin(BOARD) {
+function checkForWin(BOARD, PLAYER) {
     function checkRow() {
         for (let i = 5; i >= 0; i--) {
             for (let j = 0; j < 4; j++) {
-                if (BOARD[i][j] === CURRENT_PLAYER && BOARD[i][j+1] === CURRENT_PLAYER && BOARD[i][j+2] === CURRENT_PLAYER && BOARD[i][j+3] === CURRENT_PLAYER) {
+                if (BOARD[i][j] === PLAYER && BOARD[i][j+1] === PLAYER && BOARD[i][j+2] === PLAYER && BOARD[i][j+3] === PLAYER) {
                     return true;
                 }
             }
@@ -118,7 +118,7 @@ function checkForWin(BOARD) {
     function checkColumn() {
         for (let i = 0; i < 7; i++) {
             for (let j = 5; j > 2; j--) {
-                if (BOARD[j][i] === CURRENT_PLAYER && BOARD[j-1][i] === CURRENT_PLAYER && BOARD[j-2][i] === CURRENT_PLAYER && BOARD[j-3][i] === CURRENT_PLAYER) {
+                if (BOARD[j][i] === PLAYER && BOARD[j-1][i] === PLAYER && BOARD[j-2][i] === PLAYER && BOARD[j-3][i] === PLAYER) {
                     return true;
                 }
             }
@@ -129,7 +129,7 @@ function checkForWin(BOARD) {
     function checkRightDiagonal() {
         for (let i = 5; i > 2; i--) {
             for (let j = 0; j < 4; j++) {
-                if (BOARD[i][j] === CURRENT_PLAYER && BOARD[i-1][j+1] === CURRENT_PLAYER && BOARD[i-2][j+2] === CURRENT_PLAYER && BOARD[i-3][j+3] === CURRENT_PLAYER) {
+                if (BOARD[i][j] === PLAYER && BOARD[i-1][j+1] === PLAYER && BOARD[i-2][j+2] === PLAYER && BOARD[i-3][j+3] === PLAYER) {
                     return true;
                 }
             }
@@ -140,7 +140,7 @@ function checkForWin(BOARD) {
     function checkLeftDiagonal() {
         for (let i = 5; i > 2; i--) {
             for (let j = 6; j > 2; j--) {
-                if (BOARD[i][j] === CURRENT_PLAYER && BOARD[i-1][j-1] === CURRENT_PLAYER && BOARD[i-2][j-2] === CURRENT_PLAYER && BOARD[i-3][j-3] === CURRENT_PLAYER) {
+                if (BOARD[i][j] === PLAYER && BOARD[i-1][j-1] === PLAYER && BOARD[i-2][j-2] === PLAYER && BOARD[i-3][j-3] === PLAYER) {
                     return true;
                 }
             }
