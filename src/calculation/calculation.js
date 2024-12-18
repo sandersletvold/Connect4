@@ -1,19 +1,5 @@
 function doubleDrop(column) {
-    let BACKUP_BOARD =
-        [
-            [0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 0, 0, 0, 0],
-        ];
-
-    for (let row = 0; row < 6; row++) {
-        for (let column = 0; column < 7; column++) {
-            BACKUP_BOARD[row][column] = BOARD[row][column];
-        }
-    }
+    let BACKUP_BOARD = JSON.parse(JSON.stringify(BOARD));
 
     // Find the lowest empty row for the chosen column
     for (let row = 5; row >= 0; row--) {
@@ -29,11 +15,11 @@ function doubleDrop(column) {
             break;
         }
     }
-    console.log(BACKUP_BOARD);
-    if (checkForWin(BACKUP_BOARD, CURRENT_OPPONENT) === true) {
+
+    if (!checkForWin(BACKUP_BOARD, CURRENT_OPPONENT) === true) {
+        drop(highestValueColumn());
         return true;
     } else {
-        console.log("Seier ble ikke funnet");
         return false;
     }
 }

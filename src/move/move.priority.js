@@ -5,9 +5,7 @@ function makeMove() {
     else if (OXXXO(CURRENT_PLAYER)) return;
     else if (OXXXO(CURRENT_OPPONENT)) return;
 
-    else if (!doubleDrop(highestValueColumn())) {
-        drop(highestValueColumn());
-        return;
-    }
+    else if (doubleDrop(highestValueColumn())) return;
+
     drop(0);
 }
