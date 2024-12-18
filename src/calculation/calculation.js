@@ -17,7 +17,7 @@ function doubleDrop(column) {
     }
 
     if (!checkForWin(BACKUP_BOARD, CURRENT_OPPONENT) === true) {
-        drop(highestValueColumn());
+        drop(column);
         return true;
     } else {
         return false;

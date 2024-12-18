@@ -24,23 +24,33 @@ function evaluatePosition() {
     console.log("Yellow's evaluation = "+YELLOW_VALUE);
 }
 
-function highestValueColumn() {
-    let bestColumn = -1;
-    let highestValue = -1;
+function rankedColumns() {
+    let columns = []; // Array for å lagre kolonnenumre
+    let values = [];  // Array for å lagre tilsvarende prioriteringsverdier
 
+    // Finn gyldige kolonner og deres verdier
     for (let column = 0; column < 7; column++) {
         for (let row = 5; row >= 0; row--) {
             if (BOARD[row][column] === 0) {
-                let currentValue = PRIORITY_BOARD[row][column];
-                if (currentValue > highestValue) {
-                    highestValue = currentValue;
-                    bestColumn = column;
-                }
+                columns.push(column);
+                values.push(PRIORITY_BOARD[row][column]);
                 break; // Sjekk kun den nederste ledige raden
             }
         }
     }
 
-    console.log("Best Column:", bestColumn);
-    return bestColumn;
+    // Sorter kolonnene basert på verdiene i synkende rekkefølge
+    for (let i = 0; i < values.length - 1; i++) {
+        for (let j = i + 1; j < values.length; j++) {
+            if (values[j] > values[i]) {
+                // Bytt verdier
+                [values[i], values[j]] = [values[j], values[i]];
+                // Bytt tilsvarende kolonner
+                [columns[i], columns[j]] = [columns[j], columns[i]];
+            }
+        }
+    }
+
+    console.log("Ranked Columns:", columns);
+    return columns;
 }
