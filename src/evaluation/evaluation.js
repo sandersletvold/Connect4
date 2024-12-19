@@ -51,6 +51,6 @@ function rankedColumns() {
         }
     }
 
-    console.log("Ranked Columns:", columns);
+    console.log("Ranked Columns: "+columns);
     return columns;
 }

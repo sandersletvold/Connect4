@@ -3,6 +3,7 @@ let CURRENT_PLAYER = 1;
 let CURRENT_OPPONENT = 2;
 let MOVE_COUNT = 0;
 let WINNER = false;
+let MOVE_ORDER = [];
 let BOARD =
     [
         [0, 0, 0, 0, 0, 0, 0],
@@ -30,6 +31,10 @@ function drop(column) {
         // Updates the backend array
         if (BOARD[row][column] === 0) {
             BOARD[row][column] = CURRENT_PLAYER;
+
+            // Adds the move to the move order
+            MOVE_ORDER.push(column);
+            console.log("Move order: "+MOVE_ORDER);
 
             // Builds a string corresponding to the row and column of the chip
             let divId = `#pos-${row}-${column}`;
@@ -150,4 +155,51 @@ function checkForWin(BOARD, PLAYER) {
 
     // Returns true if either of the functions finds a won position
     return checkRow() || checkColumn() || checkRightDiagonal() || checkLeftDiagonal();
+}
+
+function previousMove() {
+    let previousColumn = MOVE_ORDER.pop();
+
+    for (let row = 5; row > 0; row--) {
+        if (row > 1) {
+            if (BOARD[row-1][previousColumn] === 0) {
+                takeBackMove(row, previousColumn);
+                console.log("Take back: ["+row+"]["+previousColumn+"]");
+                return;
+            }
+        } else {
+            takeBackMove(row-1, previousColumn);
+        }
+    }
+}
+
+function takeBackMove(row, column) {
+    BOARD[row][column] = 0;
+
+    if (WINNER === true) {
+        WINNER = false;
+    }
+
+    // Builds a string corresponding to the row and column of the chip
+    let divId = `#pos-${row}-${column}`;
+
+    $(divId).css("background-color", "white");
+
+    // Updates the current player text
+    if (CURRENT_PLAYER === 1) $("#player-info").html("Yellow's turn");
+    else $("#player-info").html("Red's turn");
+
+    // Increases the move count, updates current player and updates current opponent
+    MOVE_COUNT--;
+    if (MOVE_COUNT % 2 === 0) {
+        CURRENT_PLAYER = 1;
+        CURRENT_OPPONENT = 2;
+    }
+    else {
+        CURRENT_PLAYER = 2;
+        CURRENT_OPPONENT = 1;
+    }
+
+    // Console logging of the backend array
+    console.log(BOARD);
 }
