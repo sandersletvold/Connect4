@@ -158,17 +158,19 @@ function checkForWin(BOARD, PLAYER) {
 }
 
 function previousMove() {
+    if (MOVE_ORDER.length === 0) {
+        return;
+    }
+
     let previousColumn = MOVE_ORDER.pop();
 
-    for (let row = 5; row > 0; row--) {
-        if (row > 1) {
-            if (BOARD[row-1][previousColumn] === 0) {
+    for (let row = 5; row >= 0; row--) {
+        if (BOARD[row][previousColumn] !== 0) {
+            if (row === 0 || BOARD[row-1][previousColumn] === 0) {
                 takeBackMove(row, previousColumn);
                 console.log("Take back: ["+row+"]["+previousColumn+"]");
                 return;
             }
-        } else {
-            takeBackMove(row-1, previousColumn);
         }
     }
 }
